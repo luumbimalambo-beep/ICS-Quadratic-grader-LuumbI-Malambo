@@ -114,8 +114,8 @@
 
   <!-- Grading System -->
   <section>
-    <h2>2️⃣ Grading System</h2>
-    <p>Enter a numeric score (0–100) to find the letter grade.</p>
+    <h2>2️⃣Mulungushi Grading System</h2>
+    <p>Enter a numeric score (0–100) to your exam grades grade.</p>
 
     <label for="score">Score:</label>
     <input type="number" id="score" placeholder="Enter score (0–100)">
@@ -198,7 +198,7 @@
       scoreError.textContent = "";
       gradeResult.textContent = "";
 
-      // Validation
+      // Validation so that only numbers are entered
       if (isNaN(score)) {
         scoreError.textContent = "Please enter a numeric score.";
         return;
@@ -229,3 +229,4 @@
   </script>
 </body>
 </html>
+
