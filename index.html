@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quadratic Solver & Grade Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #52708e;
+            color: #222;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00509e;
+        }
+
+        section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px auto;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            max-width: 500px;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            background: #00509e;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0077cc;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        hr {
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Quadratic Solver & Grade Converter</h1>
+
+    <!-- Quadratic Equation Solver -->
+    <section>
+        <h2>Quadratic Equation Solver</h2>
+        <p>Enter values for a, b, and c to solve: <strong>ax² + bx + c = 0</strong></p>
+
+        <label for="a">a:</label>
+        <input type="number" id="a" placeholder="Enter coefficient a">
+
+        <label for="b">b:</label>
+        <input type="number" id="b" placeholder="Enter coefficient b">
+
+        <label for="c">c:</label>
+        <input type="number" id="c" placeholder="Enter coefficient c">
+
+        <button onclick="solveQuadratic()">Solve</button>
+        <div class="result" id="quadraticResult"></div>
+    </section>
+
+    <hr>
+
+    <!-- Grade Converter -->
+    <section>
+        <h2>Numeric Score → Letter Grade</h2>
+        <p>Enter a score between 0 and 100.</p>
+
+        <label for="score">Score:</label>
+        <input type="number" id="score" placeholder="Enter score (0–100)">
+
+        <button onclick="convertGrade()">Convert</button>
+        <div class="result" id="gradeResult"></div>
+    </section>
+
+    <script>
+        // Quadratic Solver Function
+        function solveQuadratic() {
+            const a = parseFloat(document.getElementById('a').value);
+            const b = parseFloat(document.getElementById('b').value);
+            const c = parseFloat(document.getElementById('c').value);
+            const resultDiv = document.getElementById('quadraticResult');
+
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                resultDiv.textContent = "Please enter valid numbers for a, b, and c.";
+                return;
+            }
+
+            if (a === 0) {
+                resultDiv.textContent = "This is not a quadratic equation (a cannot be 0).";
+                return;
+            }
+
+            const discriminant = b*b - 4*a*c;
+            if (discriminant > 0) {
+                const root1 = (-b + Math.sqrt(discriminant)) / (2*a);
+                const root2 = (-b - Math.sqrt(discriminant)) / (2*a);
+                resultDiv.textContent = `Two real roots: x₁ = ${root1.toFixed(2)}, x₂ = ${root2.toFixed(2)}`;
+            } else if (discriminant === 0) {
+                const root = -b / (2*a);
+                resultDiv.textContent = `One real root: x = ${root.toFixed(2)}`;
+            } else {
+                const real = (-b / (2*a)).toFixed(2);
+                const imaginary = (Math.sqrt(-discriminant) / (2*a)).toFixed(2);
+                resultDiv.textContent = `Complex roots: x₁ = ${real} + ${imaginary}i, x₂ = ${real} - ${imaginary}i`;
+            }
+        }
+
+        // Grade Converter Function
+        function convertGrade() {
+            const score = parseFloat(document.getElementById('score').value);
+            const gradeDiv = document.getElementById('gradeResult');
+
+            if (isNaN(score) || score < 0 || score > 100) {
+                gradeDiv.textContent = "Please enter a valid score between 0 and 100.";
+                return;
+            }
+
+            let grade = "";
+            if (score >= 85) grade = "A+";
+            else if (score >= 75) grade = "A";
+            else if (score >= 65) grade = "B+";
+            else if (score >= 60) grade = "B";
+            else if (score >= 55) grade = "C+";
+            else if (score >= 50) grade = "C";
+            else grade = "D";
+
+            gradeDiv.textContent = `Letter Grade: ${grade}`;
+        }
+    </script>
+</body>
+</html>
